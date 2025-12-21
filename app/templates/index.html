@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Universal Scraper MVP</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Universal Website Scraper (MVP)</h1>
+          <p class="muted">Enter a URL, scrape it, and view/download section-aware JSON.</p>
+        </div>
+        <div class="badge">FastAPI + Static/JS</div>
+      </header>
+
+      <section class="card">
+        <label for="url" class="label">URL</label>
+        <div class="row">
+          <input
+            id="url"
+            class="input"
+            type="url"
+            placeholder="https://example.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="scrapeBtn" class="btn">Scrape</button>
+          <button id="downloadBtn" class="btn secondary" disabled>Download JSON</button>
+        </div>
+        <div id="status" class="status muted"></div>
+        <div id="error" class="error" style="display:none;"></div>
+      </section>
+
+      <section class="card">
+        <div class="split">
+          <div>
+            <h2 class="h2">Result</h2>
+            <div id="meta" class="meta muted"></div>
+          </div>
+          <div class="right muted" id="strategy"></div>
+        </div>
+
+        <div id="sections" class="sections"></div>
+
+        <details class="raw">
+          <summary>Raw JSON</summary>
+          <pre id="rawJson" class="pre"></pre>
+        </details>
+      </section>
+
+      <footer class="footer muted">
+        <span>Server: <code>/healthz</code>, API: <code>POST /scrape</code></span>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
+
